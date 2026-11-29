@@ -178,10 +178,10 @@
 		"woocommerce-performance": {
 			"source": "woocommerce",
 			"path": ".ai/skills/woocommerce-performance",
-			"commit": "505cf8febd01f13b32b584af661f3ebfe3950324",
-			"tree": "087d6496bedbfeedd081ea18e676b578ad9e3919",
-			"hash": "a35c93d39a1b655d",
-			"updated": "2026-10-08"
+			"commit": "37df5ccc73ceecda0af0e098ef7302b041aa7f34",
+			"tree": "9df2d8817f723d2d7cdd9c67e24eda221507f85d",
+			"hash": "9389072b3ff240ab",
+			"updated": "2026-11-29"
 		},
 		"site-architecture": {
 			"source": "marketing",
@@ -202,10 +202,10 @@
 		"copywriting": {
 			"source": "marketing",
 			"path": "skills/copywriting",
-			"commit": "1f837447b20bb6f0e72d87b80ece1c221c362c7d",
-			"tree": "94ed1edf4f53c20cbc40f2ecc6f2228bcd66382f",
-			"hash": "d00d55cc68674309",
-			"updated": "2026-11-12"
+			"commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+			"tree": "1987bb2691c0de702a0563bc805be6185c9bf683",
+			"hash": "ace6b1e73c261e83",
+			"updated": "2026-11-29"
 		},
 		"copy-editing": {
 			"source": "marketing",
@@ -301,11 +301,11 @@
 			"exclude": [
 				"scripts/tests"
 			],
-			"commit": "e59ff376a41f7ca47b7541ad5c116495cbade3ee",
-			"tree": "b6f08c13f95a4854694f41113e0b4935c741deb1",
-			"hash": "5519fff4d0da42df",
+			"commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+			"tree": "75536dca18de17325a42013c5d4b330c526cd2ff",
+			"hash": "c46a05f6f8d6071b",
 			"accepted": "e40a8bcb39e0c994",
-			"updated": "2026-11-17"
+			"updated": "2026-11-29"
 		},
 		"impeccable": {
 			"source": "impeccable",
@@ -313,11 +313,11 @@
 			"exclude": [
 				"scripts"
 			],
-			"commit": "d41d9860b0094dcb68030657da63461212835aaa",
-			"tree": "386a1de8d69cd10d46f327af8194251e6b0a9f67",
-			"hash": "bd6a1d075ed64d64",
+			"commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+			"tree": "215e5f06eccee951954b4180f76498308a951e32",
+			"hash": "fff6c57906195b34",
 			"accepted": "f08045c0d2297f1a",
-			"updated": "2026-11-17"
+			"updated": "2026-11-29"
 		},
 		"semantic-html": {
 			"source": "schalkneethling",
@@ -348,10 +348,10 @@
 				"CHANGELOG.md",
 				"README.md"
 			],
-			"commit": "b48c832f0f809c1b5658edbb838c2521b72f2413",
-			"tree": "1fe9a61991dfc2b8906f88bedc0f32f1ef074234",
-			"hash": "4b1c8bbae57632d0",
-			"updated": "2026-11-12"
+			"commit": "a32f24407364c74c812b43c15926d638bee1e072",
+			"tree": "8ffea9602d08c9138d280bba5a23e77159353f27",
+			"hash": "b3b826a9d94564f6",
+			"updated": "2026-11-29"
 		},
 		"cro": {
 			"source": "marketing",
