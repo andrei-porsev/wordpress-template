@@ -10,11 +10,11 @@ paths:
 
 # Figma ↔ тема
 
-Макет — источник значений, тема — их реализация. Нет MCP `figma` в сессии — сказать об этом и не верстать «на глаз» (решение 007). Макет из Claude Design — правило `design` (решение 023).
+Макет — источник значений, тема — их реализация. MCP и скиллы — плагин Figma (`plugin:figma:figma`, скиллы `figma:*`; решение 007). Нет инструментов Figma в сессии — сказать об этом (вход: `/mcp` → `plugin:figma:figma` → Authenticate) и не верстать «на глаз». Макет из Claude Design — правило `design` (решение 023).
 
 ## Дизайн в Figma
 
-Скиллы `figma-use` (обязателен перед любым `use_figma`), `figma-generate-library`, `figma-generate-design`, `figma-create-new-file`.
+Скиллы `figma:figma-use` (обязателен перед любым `use_figma`), `figma:figma-generate-library`, `figma:figma-generate-design`, `figma:figma-create-new-file`.
 
 1. Порядок: переменные (цвет, типографика, отступы, радиусы) → компоненты → страницы. Страницу без переменных не собирать.
 2. Имя переменной — будущий слаг `theme.json`: `color/primary` → `primary`, `space/40` → `40`, `font-size/lg` → `lg`. Латиница, kebab-case.
@@ -25,7 +25,7 @@ paths:
 
 ## Макет → тема
 
-Скилл `figma-design-to-code`.
+Скилл `figma:figma-design-to-code`.
 
 - Переменные Figma → пресеты `theme.json` (`color.palette`, `typography.fontSizes`, `spacing.spacingSizes`) одной правкой, не россыпью значений по SCSS.
 - В разметке и SCSS — только пресеты (`var:preset|color|primary`, `var(--wp--preset--…)`), не hex и px из макета.

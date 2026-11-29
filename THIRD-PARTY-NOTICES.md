@@ -22,7 +22,6 @@ Each skill stays under its own license, as published by its authors:
 | `semantic-html` | [schalkneethling/claude-toolkit](https://github.com/schalkneethling/claude-toolkit) | MIT |
 | `good-css` | [vojtaholik/good-css](https://github.com/vojtaholik/good-css) | MIT |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | MIT |
-| `figma-use`, `figma-generate-design`, `figma-generate-library`, `figma-create-new-file`, `figma-design-to-code` | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | no open-source license — [Figma Developer Terms](https://www.figma.com/legal/developer-terms/) |
 
 The skills `woocommerce`, `acf-blocks`, `classic-theme` and `page-builders` in `.claude/skills-optional/` are part of this repository (MIT).
 

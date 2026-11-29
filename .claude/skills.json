@@ -18,11 +18,6 @@
 			"ref": "trunk",
 			"license": "GPL-2.0-or-later"
 		},
-		"figma": {
-			"repo": "https://github.com/figma/mcp-server-guide.git",
-			"ref": "main",
-			"license": "открытой лицензии нет — Figma Developer Terms"
-		},
 		"marketing": {
 			"repo": "https://github.com/coreyhaines31/marketingskills.git",
 			"ref": "main",
@@ -186,47 +181,6 @@
 			"commit": "505cf8febd01f13b32b584af661f3ebfe3950324",
 			"tree": "087d6496bedbfeedd081ea18e676b578ad9e3919",
 			"hash": "a35c93d39a1b655d",
-			"updated": "2026-10-08"
-		},
-		"figma-use": {
-			"source": "figma",
-			"path": "skills/figma-use",
-			"commit": "490a73c7537123cb1f0bcaced658585f0ee32fd9",
-			"tree": "3771fa2e7246e42528c8ad38ef198d414354a52d",
-			"hash": "d4df8eb5e6eb8a07",
-			"accepted": "d1fd67f88f2124fb",
-			"updated": "2026-11-17"
-		},
-		"figma-generate-design": {
-			"source": "figma",
-			"path": "skills/figma-generate-design",
-			"commit": "490a73c7537123cb1f0bcaced658585f0ee32fd9",
-			"tree": "f8050b4af0269bd7ef0916e67685af478d8d75fa",
-			"hash": "4f1f3bdfbc90cfb2",
-			"updated": "2026-11-17"
-		},
-		"figma-generate-library": {
-			"source": "figma",
-			"path": "skills/figma-generate-library",
-			"commit": "f3f264d9cbae059d9b96289ee33ce444b5c8e7e6",
-			"tree": "6327dfbb5f56d8265c69f7e03024ec65c3c55349",
-			"hash": "393c18496e6efbf1",
-			"updated": "2026-10-29"
-		},
-		"figma-create-new-file": {
-			"source": "figma",
-			"path": "skills/figma-create-new-file",
-			"commit": "f0493295acf5f7cbdebcbcc483c06de814420cb1",
-			"tree": "eb73eadb18d4547d819dc8d8ba581a4646c4d80d",
-			"hash": "39746bdc4f3c8da2",
-			"updated": "2026-10-08"
-		},
-		"figma-design-to-code": {
-			"source": "figma",
-			"path": "skills/figma-design-to-code",
-			"commit": "f0493295acf5f7cbdebcbcc483c06de814420cb1",
-			"tree": "4ee4f35d1fa6f581f556f486736fe203c01d8c11",
-			"hash": "904dff574c18f61d",
 			"updated": "2026-10-08"
 		},
 		"site-architecture": {
@@ -524,17 +478,15 @@
 		},
 		"figma": {
 			"title": "Дизайн в Figma и вёрстка по макету",
-			"skills": [
-				"figma-use",
-				"figma-generate-design",
-				"figma-generate-library",
-				"figma-create-new-file",
-				"figma-design-to-code"
+			"plugins": [
+				{
+					"id": "figma@claude-plugins-official"
+				}
 			],
 			"rules": [
 				"figma-design"
 			],
-			"note": "MCP figma — в .mcp.json (project-init → site.md), авторизация через /mcp. Запись на канвас — платный seat Dev/Full."
+			"note": "Плагин Figma (официальный каталог Claude Code) — MCP-сервер mcp.figma.com и скиллы figma:*; обновляет Claude Code (решение 007). Ключ figma в .mcp.json не добавлять — второй сервер и второй вход. Вход — /mcp → plugin:figma:figma → Authenticate. Запись на канвас — платный seat Dev/Full."
 		},
 		"content": {
 			"title": "Контент: структура сайта и тексты",

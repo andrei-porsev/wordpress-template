@@ -85,7 +85,7 @@ URL отсюда — для проверки UI. Не спрашивать за�
 - Команда / проект Figma: — (где создавать файл, если «создадим»)
 - Файл URL: —
 - Страницы / фреймы: — (или «весь файл»)
-- MCP: remote (`figma` в `.mcp.json`) — авторизация через `/mcp`
+- MCP: плагин Figma (`figma@claude-plugins-official`, не `.mcp.json`) — вход `/mcp` → `plugin:figma:figma` → Authenticate
 
 ### Claude Design
 

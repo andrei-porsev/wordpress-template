@@ -18,7 +18,7 @@ paths:
 
 Порядок проверки — `ACCESS.md` → «Дизайн»: «Figma», «Claude Design», «PSD»:
 
-1. **Figma** — правило `figma-design`, скилл `figma-design-to-code`.
+1. **Figma** — правило `figma-design`, скилл `figma:figma-design-to-code` (плагин Figma).
 2. **Claude Design** (решение 023) — три пути, результат один:
    - `/design` прямо в этой сессии Claude Code: макет создаётся и правится здесь, потом верстается;
    - handoff из Claude Design (claude.ai) в Claude Code;
