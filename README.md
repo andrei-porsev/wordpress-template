@@ -104,13 +104,15 @@ Required order: clone the template, clean it up, create the project's own reposi
    rm -rf .git .github README.md SECURITY.md LICENSE THIRD-PARTY-NOTICES.md
    ```
 
-3. **Create the project's own repository.** `<version>` — `version` in `.claude/template/manifest.json`:
+3. **Create the project's own repository** — a new empty repository, all files of the folder staged, the first commit:
 
    ```bash
    git init -b main
    git add -A
-   git commit -m "Template <version>"
+   git commit -m "Initial commit from the WordPress template"
    ```
+
+   The template version is recorded by the setup in step 4 (`.claude/template.json`), not in the commit message.
 
 4. **Start the setup:** open the folder in Claude Code, trust the folder, approve the project hooks and say **«старт проекта»** ("start project").
 

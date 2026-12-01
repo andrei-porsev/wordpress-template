@@ -25,7 +25,7 @@ QA сайта целиком, как у тестировщика студии �
 ## 0. Новый проект
 
 `git clone --depth 1` шаблона в новую папку проекта, убрать `.git` шаблона и файлы только для шаблона
-(`.github`, `README.md`, `SECURITY.md`, `LICENSE`, `THIRD-PARTY-NOTICES.md`), `git init -b main` и первый коммит «Template <версия>» —
+(`.github`, `README.md`, `SECURITY.md`, `LICENSE`, `THIRD-PARTY-NOTICES.md`), `git init -b main` и первый коммит (версию шаблона запишет `project-init` в `.claude/template.json`) —
 команды — `README.md` шаблона на GitHub → «Installation». Копию рабочей папки шаблона не брать: с ней в проект уйдут история и `origin` шаблона.
 Открыть папку в Claude Code. При первом запуске — «доверять папке: да» и одобрить проектные хуки, иначе границы и автозаливка не работают.
 
