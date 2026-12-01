@@ -1,4 +1,4 @@
-# WordPress development and maintenance toolkit
+# WordPress development and maintenance toolkit for Claude Code
 
 [![Tests](https://github.com/andrei-porsev/wordpress-template/actions/workflows/tests.yml/badge.svg)](https://github.com/andrei-porsev/wordpress-template/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -79,25 +79,9 @@ The template's own rules and docs are in Russian (the language I work in). Code 
 | `.claude/template/` | Decisions log, version manifest, migrations |
 | `project-base/` | Project map, workflow, SCSS starter, templates for the design passport, content types and QA |
 
-**Getting started:** Claude Code, Node.js 22, Git (optional: PHP, PHPCS with WordPress Coding Standards, WP-CLI on the server).
-Steps — [Installation](#installation) at the end of this page. A project's remote repository must be **private**: it holds server access details.
-The project remembers which template version it was created from.
+### Installation
 
-**Updating a project:** in the project, ask the assistant to update the template. It downloads the latest template from GitHub,
-shows what will change and applies exactly that after your approval, in a separate branch with a rollback tag; the project's own changes are kept.
-No local copy of the template is needed. A fork updates from its own repository (`.claude/template/manifest.json` → `repo`).
-Tests: `node .claude/hooks/selftest.mjs` and `node .claude/skills/project-ops/tests/test-<name>.mjs`.
-
-## License
-
-MIT for the template's own code and documentation — see [LICENSE](LICENSE). Third-party agent skills keep their own licenses —
-see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Author: Andrei Porsev, WordPress developer.
-
----
-
-## Installation
+Requirements: Claude Code, Node.js 22, Git (optional: PHP, PHPCS with WordPress Coding Standards, WP-CLI on the server).
 
 Required order: clone the template, clean it up, create the project's own repository, start the setup.
 
@@ -131,4 +115,20 @@ Required order: clone the template, clean it up, create the project's own reposi
 4. **Start the setup:** open the folder in Claude Code, trust the folder, approve the project hooks and say **«старт проекта»** ("start project").
 
 The setup asks about the project type, access and stack, shows one summary and writes the profile after your approval.
-Add the project's own **private** remote (`git remote add origin <url>`) when you need it.
+The project remembers which template version it was created from. Add the project's own remote (`git remote add origin <url>`) when you need it —
+it must be **private**: the project holds server access details.
+
+### Updating a project
+
+In the project, ask the assistant to update the template. It downloads the latest template from GitHub,
+shows what will change and applies exactly that after your approval, in a separate branch with a rollback tag; the project's own changes are kept.
+No local copy of the template is needed. A fork updates from its own repository (`.claude/template/manifest.json` → `repo`).
+
+Tests: `node .claude/hooks/selftest.mjs` and `node .claude/skills/project-ops/tests/test-<name>.mjs`.
+
+## License
+
+MIT for the template's own code and documentation — see [LICENSE](LICENSE). Third-party agent skills keep their own licenses —
+see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Author: Andrei Porsev, WordPress developer.
