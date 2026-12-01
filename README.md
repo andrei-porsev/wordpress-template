@@ -99,17 +99,16 @@ Author: Andrei Porsev, WordPress developer.
 
 ## Installation
 
-The project gets its own Git history: the template's history and its `origin` must not stay in it, otherwise a `git push` from the project
-would go to the template. Files used only by the public template (CI, README, security policy, licenses) are removed — template updates never bring them back.
+Required order: clone the template, clean it up, create the project's own repository, start the setup.
 
-1. Clone the template into a new project folder (the folder must not exist or must be empty):
+1. **Clone** the template into a new project folder (the folder must not exist or must be empty):
 
    ```bash
    git clone --depth 1 https://github.com/andrei-porsev/wordpress-template.git my-project
    cd my-project
    ```
 
-2. Remove the template's history and the template-only files. PowerShell:
+2. **Clean up:** remove the template's Git history and the files used only by the template (CI, README, security policy, licenses). PowerShell:
 
    ```powershell
    Remove-Item -Recurse -Force .git, .github, README.md, SECURITY.md, LICENSE, THIRD-PARTY-NOTICES.md
@@ -121,7 +120,7 @@ would go to the template. Files used only by the public template (CI, README, se
    rm -rf .git .github README.md SECURITY.md LICENSE THIRD-PARTY-NOTICES.md
    ```
 
-3. Start the project's own history. `<version>` — `version` in `.claude/template/manifest.json`:
+3. **Create the project's own repository.** `<version>` — `version` in `.claude/template/manifest.json`:
 
    ```bash
    git init -b main
@@ -129,7 +128,7 @@ would go to the template. Files used only by the public template (CI, README, se
    git commit -m "Template <version>"
    ```
 
-4. Open the folder in Claude Code, trust the folder, approve the project hooks and say **«старт проекта»** ("start project").
+4. **Start the setup:** open the folder in Claude Code, trust the folder, approve the project hooks and say **«старт проекта»** ("start project").
 
 The setup asks about the project type, access and stack, shows one summary and writes the profile after your approval.
 Add the project's own **private** remote (`git remote add origin <url>`) when you need it.
