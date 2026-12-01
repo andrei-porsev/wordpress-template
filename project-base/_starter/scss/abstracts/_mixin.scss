@@ -4,26 +4,26 @@
 @use 'variables' as *;
 
 // Округление до 4 знаков — короткий CSS без хвостов 0.3392857143.
-@function -round4($n) {
+@function _round4($n) {
 	@return math.div(math.round($n * 10000), 10000);
 }
 
 // px из макета → rem (база — $cltm-rem-base, шрифт браузера по умолчанию): padding: to-rem(24).
 @function to-rem($px) {
-	@return -round4(math.div($px, $cltm-rem-base)) * 1rem;
+	@return _round4(math.div($px, $cltm-rem-base)) * 1rem;
 }
 
 // px из макета → rem или px (старые темы на px).
-@function -in($px, $unit) {
+@function _in($px, $unit) {
 	@if $unit == px {
-		@return -round4($px) * 1px;
+		@return _round4($px) * 1px;
 	}
 
 	@return to-rem($px);
 }
 
 // "!important" или пусто.
-@function -imp($important) {
+@function _imp($important) {
 	@if $important {
 		@return '!important';
 	}
@@ -32,7 +32,7 @@
 }
 
 // Число повторов анимации: infinite или 1.
-@function -iterations($infinite) {
+@function _iterations($infinite) {
 	@if $infinite {
 		@return infinite;
 	}
@@ -53,12 +53,12 @@
 	$bp-min: $cltm-fluid-min-vw,
 	$bp-max: $cltm-fluid-max-vw
 ) {
-	$imp: -imp($important);
+	$imp: _imp($important);
 	$min-w: math.div($bp-min, 1px);
 	$max-w: math.div($bp-max, 1px);
 
 	@if $from == $to or $max-w == $min-w {
-		#{$property}: #{-in($to, $unit)} #{$imp};
+		#{$property}: #{_in($to, $unit)} #{$imp};
 	} @else {
 		$slope: math.div($to - $from, $max-w - $min-w);
 		$base: $from - $slope * $min-w;
@@ -69,9 +69,9 @@
 		}
 
 		#{$property}: clamp(
-			#{-in(math.min($from, $to), $unit)},
-			#{-in($base, $unit)} #{$sign} #{-round4(math.abs($slope) * 100)}vw,
-			#{-in(math.max($from, $to), $unit)}
+			#{_in(math.min($from, $to), $unit)},
+			#{_in($base, $unit)} #{$sign} #{_round4(math.abs($slope) * 100)}vw,
+			#{_in(math.max($from, $to), $unit)}
 		) #{$imp};
 	}
 }
@@ -193,7 +193,7 @@ $_emitted-keyframes: ();
 	}
 
 	transform-origin: $origin;
-	animation: cltm-smooth-wave $duration linear $delay -iterations($infinite);
+	animation: cltm-smooth-wave $duration linear $delay _iterations($infinite);
 }
 
 @mixin smooth-wave-8deg($duration: 2.5s, $delay: 0s, $infinite: true, $origin: bottom center) {
@@ -227,7 +227,7 @@ $_emitted-keyframes: ();
 	}
 
 	transform-origin: $origin;
-	animation: cltm-rotate $duration $timing $delay -iterations($infinite);
+	animation: cltm-rotate $duration $timing $delay _iterations($infinite);
 }
 
 @mixin rotate-normal($duration: 4s, $delay: 0s, $infinite: true, $timing: linear, $origin: center center) {
@@ -262,5 +262,5 @@ $_emitted-keyframes: ();
 	}
 
 	transform-origin: $origin;
-	animation: cltm-stretch-x $duration $timing $delay -iterations($infinite);
+	animation: cltm-stretch-x $duration $timing $delay _iterations($infinite);
 }
