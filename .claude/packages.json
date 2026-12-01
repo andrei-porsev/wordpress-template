@@ -90,7 +90,8 @@
 			],
 			"defaults": [
 				"redesign",
-				"seo"
+				"seo",
+				"portfolio"
 			]
 		},
 		"motion": {

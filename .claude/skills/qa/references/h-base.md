@@ -10,6 +10,15 @@
 
 Решения по SEO типа записи — `content-types/<тип>.md` → «SEO»: им следовать, не советам скилла.
 
+## Личное портфолио
+
+Тип проекта «личное портфолио» (`INDEX.md`) — планка выше, SEO уже:
+
+- Скорость: Lighthouse на мобильном 100 по Performance, Accessibility, Best Practices (билдер — цель из `project-base/DECISIONS.md`), CWV в зелёной зоне.
+- Код: HTML без ошибок валидатора (W3C), axe без нарушений, консоль чистая, без jQuery на фронте своего кода.
+- SEO-база — только `title`, `description` и изображение записи у страниц матрицы; `noindex` везде — норма, не баг. `canonical`, карта сайта, Open Graph, `seo-technical` — не проверять.
+- Ниже цели Lighthouse или CWV, ошибка валидатора, нарушение axe — **major**; нет `title` / `description` / изображения — **minor**.
+
 ## Серьёзность
 
 Контраст ниже нормы у основного текста, форма без подписей, LCP > 4 с на мобильном, `noindex` на проде — **major** (на `launch` — `noindex` на проде **blocker**).
