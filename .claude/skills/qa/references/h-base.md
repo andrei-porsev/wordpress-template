@@ -16,7 +16,7 @@
 
 - Скорость: Lighthouse на мобильном 100 по Performance, Accessibility, Best Practices (билдер — цель из `project-base/DECISIONS.md`), CWV в зелёной зоне.
 - Код: HTML без ошибок валидатора (W3C), axe без нарушений, консоль чистая, без jQuery на фронте своего кода.
-- SEO-база — только `title`, `description` и изображение записи у страниц матрицы; `noindex` везде — норма, не баг. `canonical`, карта сайта, Open Graph, `seo-technical` — не проверять.
+- SEO-база — только `title`, `description` и изображение у страниц матрицы (Yoast) и хлебные крошки, если они в макете; `noindex` везде — норма, не баг. `canonical`, карта сайта, Open Graph, `seo-technical` — не проверять.
 - Ниже цели Lighthouse или CWV, ошибка валидатора, нарушение axe — **major**; нет `title` / `description` / изображения — **minor**.
 
 ## Серьёзность
