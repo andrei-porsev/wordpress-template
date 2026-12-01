@@ -27,6 +27,12 @@
 			}
 		],
 		"no-descending-specificity": null,
+		"custom-property-pattern": [
+			"^[a-z][a-z0-9]*(--?[a-z0-9]+)*$",
+			{
+				"message": "CSS-переменная — kebab-case; двойной дефис — разделитель пространства имён WordPress (--wp--preset--color--accent)"
+			}
+		],
 		"scss/at-mixin-pattern": "^_?[a-z][a-zA-Z0-9-]*$",
 		"scss/at-function-pattern": "^_?[a-z][a-zA-Z0-9-]*$",
 		"scss/dollar-variable-pattern": "^_?[a-z][a-zA-Z0-9-]*$",
