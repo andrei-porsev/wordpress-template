@@ -80,8 +80,7 @@ The template's own rules and docs are in Russian (the language I work in). Code 
 | `project-base/` | Project map, workflow, SCSS starter, templates for the design passport, content types and QA |
 
 **Getting started:** Claude Code, Node.js 22, Git (optional: PHP, PHPCS with WordPress Coding Standards, WP-CLI on the server).
-Create a **private** repository from this template — it will hold server access details — run `npm install` in
-`.claude/skills/project-ops/`, open the folder in Claude Code and say **«старт проекта»** ("start project").
+Steps — [Installation](#installation) at the end of this page. A project's remote repository must be **private**: it holds server access details.
 The project remembers which template version it was created from.
 
 **Updating a project:** in the project, ask the assistant to update the template. It downloads the latest template from GitHub,
@@ -95,3 +94,55 @@ MIT for the template's own code and documentation — see [LICENSE](LICENSE). Th
 see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Author: Andrei Porsev, WordPress developer.
+
+---
+
+## Installation
+
+Start: the template is already in the project folder — downloaded as a ZIP (**Code → Download ZIP**, contents unpacked so that `.claude/`,
+`CLAUDE.md` and `project-base/` sit in the folder root, not in `wordpress-template-main/`) or cloned with `git clone --depth 1`.
+
+The project gets its own Git history: the template's history and its `origin` must not stay in it, otherwise a `git push` from the project
+would go to the template. Files used only by the public template (CI, README, security policy, licenses) are removed — template updates never bring them back.
+
+### Option 1. With Git
+
+Run in the project folder. PowerShell:
+
+```powershell
+if (Test-Path .git) { Remove-Item -Recurse -Force .git }
+Remove-Item -Recurse -Force .github, README.md, SECURITY.md, LICENSE, THIRD-PARTY-NOTICES.md
+git init -b main
+git add -A
+git commit -m "Template <version>"
+```
+
+Bash (macOS, Linux, Git Bash):
+
+```bash
+rm -rf .git .github README.md SECURITY.md LICENSE THIRD-PARTY-NOTICES.md
+git init -b main
+git add -A
+git commit -m "Template <version>"
+```
+
+`<version>` — `version` in `.claude/template/manifest.json`. Then open the folder in Claude Code, trust the folder, approve the project hooks
+and say **«старт проекта»** ("start project").
+
+### Option 2. With a prompt for the agent
+
+Delete `.git` yourself if the template was cloned (a ZIP has none): the agent is not allowed to delete folders recursively.
+Open the folder in Claude Code, trust the folder, approve the project hooks and send:
+
+```text
+Prepare this folder as a new project from the template:
+1. Check that there is no .git folder here; if there is one, stop and tell me.
+2. Delete the template-only files one by one: README.md, SECURITY.md, LICENSE, THIRD-PARTY-NOTICES.md,
+   .github/workflows/tests.yml, then the empty folders .github/workflows and .github.
+3. git init -b main, git add -A, and the first commit "Template <version>" with the version from .claude/template/manifest.json.
+   Do not add a remote.
+4. Show git log and git remote -v (the remote must be empty), then start the project setup — the project-init skill.
+```
+
+The setup asks about the project type, access and stack, shows one summary and writes the profile after your approval.
+Add the project's own **private** remote (`git remote add origin <url>`) when you need it.
