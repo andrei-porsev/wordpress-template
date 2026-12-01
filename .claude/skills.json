@@ -317,7 +317,8 @@
 			"tree": "215e5f06eccee951954b4180f76498308a951e32",
 			"hash": "fff6c57906195b34",
 			"accepted": "f08045c0d2297f1a",
-			"updated": "2026-11-29"
+			"updated": "2026-11-29",
+			"ignoredTree": "3db93d690cc0194839a556dfd3e9b165df4413dc"
 		},
 		"semantic-html": {
 			"source": "schalkneethling",
