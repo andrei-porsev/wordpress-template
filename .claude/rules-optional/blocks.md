@@ -13,6 +13,20 @@ paths:
 
 - Источник правды — `block.json`; регистрация через `register_block_type( __DIR__ . '/build/<block>' )`, не ручной список аргументов.
 - `name` — `{stem}/<slug>` (префикс из `CLAUDE.md` → Префикс проекта). Один блок — одна папка в `src/`.
+- Свой блок — только когда core-блок с классами и CSS не даёт вид (`markup-layout` → «Свой элемент — последним», решение 067).
+  `"category": "{stem}"` в `block.json`; категория одна на сайт, регистрируется один раз в теме или плагине:
+
+```php
+add_filter(
+	'block_categories_all',
+	static function ( array $categories ): array {
+		return array_merge(
+			array( array( 'slug' => 'cltm', 'title' => wp_get_theme()->get( 'Name' ) ) ),
+			$categories
+		);
+	}
+);
+```
 - Динамический вывод — `render.php` (`"render": "file:./render.php"`), не `save()` с разметкой. В `render.php` доступны `$attributes`, `$content`, `$block`.
 - Статический `save()` — только если разметка реально не зависит от данных сайта. Меняешь разметку у статического блока → обязателен `deprecated`, иначе «block validation failed» у клиента.
 - Оформление — через `supports` (`color`, `typography`, `align`), а не свои атрибуты-дубли. `alignfull` и `__inner` не подменять своими `--full` / `{stem}-container` — стили колонки вешать на них (rule `markup-layout`). Fluid `padding-block` и ширина контейнера — свои атрибуты (не `supports.spacing`). На обёртке в `render.php` — `get_block_wrapper_attributes()`.
