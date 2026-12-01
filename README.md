@@ -1,6 +1,6 @@
 # WordPress development and maintenance toolkit for Claude Code
 
-[![Tests](https://github.com/andrei-porsev/wordpress-template/actions/workflows/tests.yml/badge.svg)](https://github.com/andrei-porsev/wordpress-template/actions/workflows/tests.yml)
+[![Tests](https://github.com/andrei-porsev/wordpress-template-claude-code/actions/workflows/tests.yml/badge.svg)](https://github.com/andrei-porsev/wordpress-template-claude-code/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 This is the toolkit I use to build and maintain WordPress sites for my clients — business websites, online stores,
@@ -88,7 +88,7 @@ Required order: clone the template, clean it up, create the project's own reposi
 1. **Clone** the template into a new project folder (the folder must not exist or must be empty):
 
    ```bash
-   git clone --depth 1 https://github.com/andrei-porsev/wordpress-template.git my-project
+   git clone --depth 1 https://github.com/andrei-porsev/wordpress-template-claude-code.git my-project
    cd my-project
    ```
 

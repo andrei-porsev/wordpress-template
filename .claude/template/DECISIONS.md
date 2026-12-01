@@ -106,7 +106,7 @@
 
 ## 065 — 2026-11-20 — Открытый шаблон под MIT
 
-- **Решение:** репозиторий шаблона открыт (`https://github.com/andrei-porsev/wordpress-template`, адрес — `manifest.json` → `repo`); свой код и документы — MIT (`LICENSE` в корне).
+- **Решение:** репозиторий шаблона открыт (`https://github.com/andrei-porsev/wordpress-template-claude-code`, адрес — `manifest.json` → `repo`); свой код и документы — MIT (`LICENSE` в корне).
   Сторонние скиллы в шаблоне не хранятся (016) — остаются под лицензиями своих источников (`skills.json` → `sources` → `license`), таблица источников и лицензий — `THIRD-PARTY-NOTICES.md`.
   `README.md` (по-английски — для заказчиков), `.github/workflows/tests.yml` — selftest хуков, тесты `project-ops`, `decisions-check --strict` на Windows.
   `LICENSE`, `README.md`, `THIRD-PARTY-NOTICES.md`, `.github/` в проекты не попадают (манифест → `exclude`): код сайта клиента — по договору с клиентом.
