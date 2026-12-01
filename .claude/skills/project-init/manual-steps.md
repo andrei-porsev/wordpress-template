@@ -16,7 +16,7 @@
 | `~/.wp-template/servers.json` | по выбору | stage на своём VPS собирается сам | скопировать `servers.example.json`, заполнить | `stage-config build` без ошибки |
 | Ключ PuTTY → OpenSSH | обяз. при `.ppk` | скрипты не читают `.ppk` | PuTTYgen → Conversions → Export OpenSSH key | `connect-check` |
 
-SSH-ключ `ed25519` создаёт агент после «да» (`ssh-keygen`) — не ручной шаг.
+SSH-ключ проекта `~/.ssh/<сервер>_<сайт>` (`ed25519`) создаёт агент после «да» (`ssh-keygen`, `access.md` → 3) — не ручной шаг.
 
 ## Claude Code (этап 10, на каждый проект)
 
@@ -39,7 +39,7 @@ SSH-ключ `ed25519` создаёт агент после «да» (`ssh-keyge
 | Открыть порт SSH в фаерволе | при таймауте | иначе нет связи | панель хостинга; IONOS — ещё облачный фаервол | `connect-check` |
 | `sftp-ftp.json` и `"sftp.config"` | при FTP | агент этот файл не открывает | по `sftp-ftp.json.example`, `.vscode/settings.json` → `"sftp.config": "sftp-ftp.json"` | `connect-check` |
 | WP-CLI для пользователя подписки | жел. при SSH | база, администраторы, `verify-checksums` | установить `wp-cli.phar` в домашнюю папку (свой VPS — `project-ops` → `plesk.md`) | `connect-check`: WP-CLI да |
-| PHP Plesk в PATH | при Plesk без chroot | `wp` без префикса — работает `guard-wpcli` (дамп перед изменениями) | свой VPS — команда для SSH Terminal из `stage-config build` (заодно ключ агента); иначе `~/.bashrc`: `export PATH=/opt/plesk/php/<версия>/bin:$PATH` (нет файла — создать, есть — в начало) | `ssh-exec.mjs -- wp core version` |
+| PHP Plesk в PATH | при Plesk без chroot | `wp` без префикса — работает `guard-wpcli` (дамп перед изменениями) | свой VPS — команда для SSH Terminal из `stage-config build` (заодно ключ проекта); иначе `~/.bashrc`: `export PATH=/opt/plesk/php/<версия>/bin:$PATH` (нет файла — создать, есть — в начало) | `ssh-exec.mjs -- wp core version` |
 | Снять блокировку IP / разобраться со входом | при стопе «2 неудачных входа» | Fail2Ban | панель хостинга → Fail2Ban; исправить данные | `connect-check --reset-auth` после исправления |
 | Подтвердить смену ключа сервера | при «сменился ключ» | защита от подмены | уточнить у хостинга | `connect-check --forget-host` |
 

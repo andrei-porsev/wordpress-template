@@ -1,11 +1,11 @@
 /**
- * Проверка машины — один раз на компьютер (project-init → этап 10): Node, PHP, phpcs, git, SSH-ключ, tar, WP-CLI LocalWP / OSPanel.
+ * Проверка машины — один раз на компьютер (project-init → этап 10): Node, PHP, phpcs, git, OpenSSH (ssh-keygen), tar, WP-CLI LocalWP / OSPanel.
  * Итог — ~/.wp-template/machine.json; повтор — через 30 дней, при сбое или с --force. Ничего не устанавливает и не меняет PATH:
  * найденное и недостающее печатает с командами для человека.
  *   node .claude/skills/project-ops/scripts/machine-check.mjs [--force]
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,19 +47,6 @@ function phpCandidates() {
 		}
 	}
 	return [ ...new Set( found ) ].sort().reverse();
-}
-
-function sshKeyState() {
-	const dir = join( homedir(), '.ssh' );
-	for ( const name of [ 'id_ed25519', 'id_ecdsa', 'id_rsa' ] ) {
-		const p = join( dir, name );
-		if ( existsSync( p ) ) {
-			const head = readFileSync( p, 'utf8' ).slice( 0, 80 );
-			return { path: p, pub: existsSync( `${ p }.pub` ), format: /OPENSSH|RSA PRIVATE|EC PRIVATE/.test( head ) ? 'OpenSSH' : 'неизвестный' };
-		}
-	}
-	const ppk = existsSync( dir ) ? readdirSync( dir ).find( ( f ) => f.endsWith( '.ppk' ) ) : null;
-	return { path: null, ppk: ppk ? join( dir, ppk ) : null };
 }
 
 function check() {
@@ -104,10 +91,11 @@ function check() {
 	const crlf = sh( 'git', [ 'config', 'core.autocrlf' ] ).out;
 	item( 'autocrlf', crlf !== 'true', crlf || 'не задан', 'git config --global core.autocrlf input — перекрывает системное true; иначе рабочая копия с CRLF, а сервер на LF (в шаблоне есть .gitattributes)' );
 
-	const key = sshKeyState();
-	item( 'ssh-key', Boolean( key.path ) && key.pub, key.path ? `${ key.path } (${ key.format }${ key.pub ? ', .pub есть' : ', .pub НЕТ' })` : key.ppk ? `только PuTTY: ${ key.ppk }` : 'нет',
-		key.ppk && ! key.path ? 'ключ PuTTY → OpenSSH: PuTTYgen → Load → Conversions → Export OpenSSH key → ~/.ssh/id_ed25519'
-			: `SSH-ключ (после «да»): ssh-keygen -t ed25519 -f "${ join( homedir(), '.ssh', 'id_ed25519' ) }" -N "" -C "<почта>"` );
+	// Общий ключ не нужен: ключ свой у каждого проекта, его создаёт project-init (ssh-keygen из OpenSSH).
+	const ssh = sh( 'ssh', [ '-V' ] );
+	item( 'ssh', ssh.ok, ssh.ok ? firstLine( ssh.out ) : 'нет', win
+		? 'OpenSSH Client: Параметры → Система → Дополнительные компоненты → «Клиент OpenSSH» (даёт ssh-keygen для ключей проектов)'
+		: 'OpenSSH Client (ssh, ssh-keygen) — через менеджер пакетов системы' );
 
 	const tar = sh( tarBin(), [ '--version' ] );
 	item( 'tar', tar.ok && ! ( win && /GNU tar/.test( tar.out ) ), firstLine( tar.out ).split( ' - ' )[ 0 ] || 'нет', 'tar с zip нужен для сверки тем с оригиналом (Windows 10+ — встроенный System32\tar.exe)' );
@@ -130,7 +118,7 @@ if ( prev && prev.ok && ageDays < STALE_DAYS && ! process.argv.includes( '--forc
 }
 const res = check();
 writeHome( 'machine.json', res );
-const titles = { node: 'Node', 'npm-deps': 'Зависимости', chrome: 'Chrome', php: 'PHP', phpcs: 'phpcs', git: 'git', autocrlf: 'core.autocrlf', 'ssh-key': 'SSH-ключ', tar: 'tar', 'wp-cli-local': 'WP-CLI локально', servers: 'Профиль сервера' };
+const titles = { node: 'Node', 'npm-deps': 'Зависимости', chrome: 'Chrome', php: 'PHP', phpcs: 'phpcs', git: 'git', autocrlf: 'core.autocrlf', ssh: 'OpenSSH', tar: 'tar', 'wp-cli-local': 'WP-CLI локально', servers: 'Профиль сервера' };
 for ( const [ k, v ] of Object.entries( res.items ) ) {
 	console.log( `${ v.ok ? '✅' : '⚠️ ' } ${ titles[ k ] || k }: ${ v.value }` );
 }

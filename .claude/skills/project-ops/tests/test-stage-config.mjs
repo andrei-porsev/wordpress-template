@@ -37,15 +37,20 @@ write( join( proj, '.claude', '.state', 'sync-sftp.json' ), { files: { a: 1 } } 
 let r = run( 'build', 'acme' );
 check( 'без профиля — понятная ошибка', r.code === 1 && /servers\.example\.json/.test( r.out ), r.out );
 
-const keyPath = join( base, 'id_ed25519' ).replaceAll( '\\', '/' );
-const pubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAITestKeyOnly agent@test';
-writeFileSync( keyPath, 'PRIVATE-KEY-MUST-NOT-LEAK' );
-writeFileSync( `${ keyPath }.pub`, pubKey + '\n' );
+// Ключ проекта: {project} в privateKeyPath профиля.
+const keyTemplate = join( base, 'vps_{project}' ).replaceAll( '\\', '/' );
+const keyPath = join( base, 'vps_acme' ).replaceAll( '\\', '/' );
+const pubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAITestKeyOnly vps_acme';
 write( join( home, 'servers.json' ), { servers: { vps: {
-	host: 'vps.example', port: 22, username: '{project}_dev', privateKeyPath: keyPath, remotePath: '/httpdocs',
+	host: 'vps.example', port: 22, username: '{project}_dev', privateKeyPath: keyTemplate, remotePath: '/httpdocs',
 	stageUrl: 'https://{project}.stage.example', php: '8.2',
 } } } );
 r = run( 'build', 'acme' );
+check( 'ключа проекта нет — план печатает ssh-keygen с именем проекта', /Ключа проекта нет/.test( r.out ) && r.out.includes( `-f "${ keyPath }"` ) && r.out.includes( '-C "vps_acme"' ), r.out );
+writeFileSync( keyPath, 'PRIVATE-KEY-MUST-NOT-LEAK' );
+writeFileSync( `${ keyPath }.pub`, pubKey + '\n' );
+r = run( 'build', 'acme' );
+check( 'ключ проекта есть — без подсказки ssh-keygen', ! /Ключа проекта нет/.test( r.out ), r.out );
 check( 'план без --yes', r.code === 0 && /ПЛАН/.test( r.out ) && ! existsSync( join( proj, '.vscode', 'sftp-stage.json' ) ), r.out );
 check( 'план: пользователь и URL по шаблону', /acme_dev@vps\.example/.test( r.out ) && /https:\/\/acme\.stage\.example/.test( r.out ), r.out );
 check( 'секреты не в выводе', ! /secret-http|oldpass/.test( r.out ), r.out );
@@ -53,6 +58,7 @@ check( 'секреты не в выводе', ! /secret-http|oldpass/.test( r.ou
 r = run( 'build', 'acme', '--yes' );
 let st = json( join( proj, '.vscode', 'sftp-stage.json' ) );
 check( 'sftp-stage.json записан', st.host === 'vps.example' && st.username === 'acme_dev' && st.remotePath === '/httpdocs', JSON.stringify( st ) );
+check( 'privateKeyPath — ключ проекта, {project} подставлен', st.privateKeyPath === keyPath, st.privateKeyPath );
 check( 'ignore и watcher — из sftp.json проекта', JSON.stringify( st.ignore ) === JSON.stringify( ignore ) && st.watcher.files === 'x' );
 check( 'без httpAuth — пустая заготовка и подсказка про пароль на каталог, uploadOnSave выключен', st.httpAuth?.user === '' && st.httpAuth?.password === '' && /stage-config\.mjs auth acme/.test( r.out ) && /не пароль подписки/.test( r.out ) && st.uploadOnSave === false, r.out );
 check( 'вход по ключу — поля password нет', ! ( 'password' in st ) && /пароль подписки и FTP не нужен/.test( r.out ), JSON.stringify( st ) );

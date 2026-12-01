@@ -6,11 +6,11 @@
 			"host": "",
 			"port": 22,
 			"username": "{project}_dev",
-			"privateKeyPath": "",
+			"privateKeyPath": "C:/Users/<вы>/.ssh/vps_{project}",
 			"remotePath": "/var/www/vhosts/{project}.stage.example.com/httpdocs",
 			"stageUrl": "https://{project}.stage.example.com",
 			"php": "8.3",
-			"$notes": "Plesk: подписка на проект по плану «Stage» (project-ops → plesk.md) — свой системный пользователь {project}_dev; один ключ агента добавляется в каждую подписку — пароль не нужен. План даёт SSH /bin/bash, поэтому remotePath — /var/www/vhosts/{project}.<домен stage>/httpdocs (chroot — /httpdocs). Пароль на каталог у каждого проекта свой — не здесь, а в .vscode/sftp-stage.json → httpAuth. php — версия PHP плана: stage-config build печатает команду для SSH Terminal (ключ из privateKeyPath + .pub и PATH /opt/plesk/php/<php>/bin)."
+			"$notes": "Plesk: подписка на проект по плану «Stage» (project-ops → plesk.md) — свой системный пользователь {project}_dev; у каждого проекта свой ключ <сервер>_<сайт> (privateKeyPath с {project}; «vps» — замените коротким именем сервера), он добавляется только в свою подписку — пароль не нужен; ключа нет — stage-config build печатает ssh-keygen. План даёт SSH /bin/bash, поэтому remotePath — /var/www/vhosts/{project}.<домен stage>/httpdocs (chroot — /httpdocs). Пароль на каталог у каждого проекта свой — не здесь, а в .vscode/sftp-stage.json → httpAuth. php — версия PHP плана: stage-config build печатает команду для SSH Terminal (публичный ключ проекта — privateKeyPath + .pub — и PATH /opt/plesk/php/<php>/bin)."
 		}
 	}
 }

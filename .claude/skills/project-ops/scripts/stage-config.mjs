@@ -3,7 +3,8 @@
  *   node .claude/skills/project-ops/scripts/stage-config.mjs build <project> [--server vps] [--yes]
  *       ~/.wp-template/servers.json → .vscode/sftp-stage.json + ssh-stage.json (ignore / watcher — из sftp.json проекта;
  *       httpAuth и пароль подписки из прежнего sftp-stage.json сохраняются — пароль на каталог у каждого проекта свой);
- *       с --yes печатает команду для SSH Terminal подписки: публичный ключ агента + PHP Plesk в PATH
+ *       ключ проекта — privateKeyPath профиля с {project}, нет файла — план печатает ssh-keygen;
+ *       с --yes печатает команду для SSH Terminal подписки: публичный ключ проекта + PHP Plesk в PATH
  *   node .claude/skills/project-ops/scripts/stage-config.mjs auth <project> [--server vps]
  *       httpAuth из sftp-stage.json → .vscode/playwright-mcp.json (после того как человек вписал пароль на каталог)
  *   node .claude/skills/project-ops/scripts/stage-config.mjs promote [--yes]
@@ -11,7 +12,7 @@
  * Без --yes — только план. Секреты в вывод не попадают; данные сервера в контекст агента — тоже (только итоговые поля без паролей).
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { homeDir, readHome } from './home.mjs';
 
 const argv = process.argv.slice( 2 );
@@ -56,13 +57,15 @@ function build() {
 	const withMarkup = existsSync( projectPath ) && readJson( projectPath ).markup === true;
 	const baseIgnore = base.ignore || [];
 	const ignore = withMarkup && ! baseIgnore.includes( '!/markup' ) ? [ baseIgnore[ 0 ], '!/markup', '!/markup/**', ...baseIgnore.slice( 1 ) ].filter( Boolean ) : baseIgnore;
+	// Ключ у каждого проекта свой: {project} в privateKeyPath профиля (решение 033).
+	const keyPath = fill( srv.privateKeyPath || '', project );
 	const sftp = {
 		name: `${ project } stage (${ key })`,
 		host: srv.host,
 		protocol: 'sftp',
 		port: srv.port || 22,
 		username: fill( srv.username, project ),
-		privateKeyPath: srv.privateKeyPath || '',
+		privateKeyPath: keyPath,
 		remotePath: fill( srv.remotePath || '/httpdocs', project ),
 		context: '.',
 		connectTimeout: 20000,
@@ -83,6 +86,10 @@ function build() {
 	console.log( `Stage по профилю «${ key }» (${ srv.title || srv.host }):` );
 	console.log( `  ${ sftp.username }@${ sftp.host }:${ sftp.port } · ${ sftp.remotePath } · ${ sftp.privateKeyPath ? 'вход по ключу' : 'вход по паролю — вписать в sftp-stage.json' }${ hasAuth ? ' · httpAuth есть' : '' }` );
 	console.log( `  Stage / dev URL: ${ url || '—' }` );
+	if ( keyPath && ! existsSync( keyPath ) ) {
+		const keyName = basename( keyPath );
+		console.log( `  ⚠️ Ключа проекта нет: ${ keyPath } — создать до --yes (агент, после «да»): ssh-keygen -t ed25519 -f "${ keyPath }" -N "" -C "${ keyName }"` );
+	}
 	// Копии старых конфигов — вне .vscode (он в git, а в конфигах пароли).
 	const bakDir = join( root, '.claude', '.state', 'backups', 'config', new Date().toISOString().replace( /[-:T]/g, '' ).slice( 0, 14 ) );
 	for ( const f of [ 'sftp-stage.json', 'ssh-stage.json' ] ) {
@@ -104,7 +111,7 @@ function build() {
 	if ( hasAuth && url ) {
 		writePlaywrightConfig( url, sftp.httpAuth );
 	}
-	terminalCommand( srv );
+	terminalCommand( srv, keyPath );
 	console.log( `Дальше: ACCESS.md → «Окружения» (Stage: свой VPS, Stage-конфиг) и «Stage / dev URL: ${ url || '—' }»; проверка — connect-check.mjs --stage.` );
 	sftp.privateKeyPath || sftp.password || console.log( 'Пароль подписки — в .vscode/sftp-stage.json → password (в чат не писать).' );
 	sftp.privateKeyPath && console.log( 'Вход по ключу: пароль подписки и FTP не нужен и в конфиг не пишется.' );
@@ -112,11 +119,11 @@ function build() {
 }
 
 /*
- * Одна вставка для SSH Terminal подписки (Plesk): публичный ключ агента в authorized_keys и PHP Plesk в PATH через ~/.bashrc.
+ * Одна вставка для SSH Terminal подписки (Plesk): публичный ключ проекта в authorized_keys и PHP Plesk в PATH через ~/.bashrc.
  * Повторный запуск безопасен: ключ не дублируется, прежняя строка PATH заменяется (смена версии PHP — поле php профиля).
  */
-function terminalCommand( srv ) {
-	const pubPath = srv.privateKeyPath ? `${ srv.privateKeyPath }.pub` : '';
+function terminalCommand( srv, keyPath ) {
+	const pubPath = keyPath ? `${ keyPath }.pub` : '';
 	const pub = pubPath && existsSync( pubPath ) ? readFileSync( pubPath, 'utf8' ).trim() : '';
 	if ( ! /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-\S+) [A-Za-z0-9+/=]+( [^'\n]*)?$/.test( pub ) ) {
 		console.log( `⚠️ Публичный ключ не прочитан (${ pubPath || 'privateKeyPath пуст' }) — команду для SSH Terminal не собрать; ключ — в подписке → SSH Keys.` );
@@ -130,7 +137,7 @@ function terminalCommand( srv ) {
 		`(echo '${ pathLine }'; grep -v '/opt/plesk/php/' ~/.bashrc 2>/dev/null || true) > ~/.bashrc.tmp && mv ~/.bashrc.tmp ~/.bashrc`,
 		'source ~/.bashrc && php -v | head -1 && wp --version',
 	].join( ' && ' );
-	console.log( 'СДЕЛАТЬ ВРУЧНУЮ: Plesk → подписка → SSH Terminal → вставить одной строкой (ключ агента + PHP в PATH), Enter; в ответ — версии PHP и WP-CLI:' );
+	console.log( 'СДЕЛАТЬ ВРУЧНУЮ: Plesk → подписка → SSH Terminal → вставить одной строкой (ключ проекта + PHP в PATH), Enter; в ответ — версии PHP и WP-CLI:' );
 	console.log( command );
 }
 

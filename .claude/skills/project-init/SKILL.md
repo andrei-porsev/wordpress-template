@@ -183,7 +183,7 @@ compatibility: "Этот шаблон."
 
 ### Машина — один раз
 
-Node 20+ · локальный PHP · phpcs + WPCS · SSH-ключ · git (имя, почта, `core.autocrlf`) · WP-CLI LocalWP / OSPanel · браузер Playwright.
+Node 20+ · локальный PHP · phpcs + WPCS · OpenSSH (`ssh-keygen`; ключ — свой у проекта, этап 3) · git (имя, почта, `core.autocrlf`) · WP-CLI LocalWP / OSPanel · браузер Playwright.
 
 ```bash
 node .claude/skills/project-ops/scripts/machine-check.mjs
