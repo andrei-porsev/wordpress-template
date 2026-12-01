@@ -85,11 +85,10 @@ Requirements: Claude Code, Node.js 22, Git (optional: PHP, PHPCS with WordPress 
 
 Required order: clone the template, clean it up, create the project's own repository, start the setup.
 
-1. **Clone** the template into a new project folder (the folder must not exist or must be empty):
+1. **Clone** the template: open a terminal in the empty project folder (`.` at the end clones into it; the folder must be empty):
 
    ```bash
-   git clone --depth 1 https://github.com/andrei-porsev/wordpress-template-claude-code.git my-project
-   cd my-project
+   git clone --depth 1 https://github.com/andrei-porsev/wordpress-template-claude-code.git .
    ```
 
 2. **Clean up:** remove the template's Git history and the files used only by the template (CI, README, security policy, licenses). PowerShell:
