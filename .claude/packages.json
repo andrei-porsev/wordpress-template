@@ -97,21 +97,22 @@
 		"motion": {
 			"title": "Анимации",
 			"client": {
-				"ru": "Оживим сайт: анимации при прокрутке и анимация текста без потери скорости.",
-				"en": "We bring the site to life with scroll and text animations without hurting performance."
+				"ru": "Оживим весь сайт: плавная прокрутка, появление секций, ховеры и параллакс без потери скорости.",
+				"en": "We bring the whole site to life: smooth scrolling, section reveals, hovers and parallax without hurting performance."
 			},
 			"stacks": [
 				"motion"
 			],
 			"questions": [
-				"какие страницы и что анимировать"
+				"что не анимировать (по умолчанию — вся страница: появление, плавная прокрутка, ховеры, параллакс за мышью)"
 			],
 			"deliverables": [
-				"анимации по согласованному списку"
+				"анимация всей страницы по правилу motion: появление секций, плавная прокрутка, ховеры, параллакс за мышью; главный экран — отдельная постановка"
 			],
 			"handoff": [
 				"prefers-reduced-motion учтён",
-				"контент виден без JS"
+				"контент виден без JS",
+				"скорость не просела"
 			],
 			"defaults": []
 		},
