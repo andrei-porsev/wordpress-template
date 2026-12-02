@@ -1,5 +1,18 @@
 @use '../abstracts' as *;
 
+// Футер у низа окна на странице любой длины (решение 069): общий родитель header / main / footer — колонка во всю высоту, растёт main.
+// FSE — .wp-site-blocks; classic — обёртка темы .cltm-site; билдер и markup/ — свой общий родитель (markup-layout → «Футер»).
+.wp-site-blocks,
+.cltm-site {
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+
+	> main {
+		flex: 1 0 auto;
+	}
+}
+
 // Fallback, если у блока нет обязательного __inner. Иначе колонка — на &__inner (section-shell).
 .cltm-container {
 	@include content-container;
