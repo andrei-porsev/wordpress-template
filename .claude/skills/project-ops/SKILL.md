@@ -28,6 +28,7 @@ compatibility: "Этот шаблон. Разработка на сервере 
 | Проверить подключение: SSH / SFTP / FTP, ключ, путь к сайту, диагностика | `connect-check.mjs` → `project-init` → `access.md` |
 | Запуск сессии: локально, сверка, версии, безопасность, решения, обновления | `session-check.mjs` → [sftp.md](sftp.md), `WORKFLOW.md` → 2.1 |
 | Разведка, полная проверка безопасности, окружение | `recon.mjs` → `project-init` → `recon.md` |
+| Открытые по прямой ссылке копии, дампы, логи, конфиги | `recon.mjs --exposed` → skill `qa` → `s-exposed.md` |
 | Скачать, сверить, sync | [sftp.md](sftp.md) |
 | Выкатить на прод | `deploy` → [sftp.md](sftp.md) |
 | Залить файлы / SSH / WP-CLI | [ssh.md](ssh.md), заливка — скрипт в [sftp.md](sftp.md) |

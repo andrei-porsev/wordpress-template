@@ -1,6 +1,7 @@
 /**
  * Разведка и полная проверка безопасности сайта (project-init → recon.md). Только чтение сервера.
  *   node .claude/skills/project-ops/scripts/recon.mjs [--stage] [--deep]   — разведка, целостность, окружение
+ *   node .claude/skills/project-ops/scripts/recon.mjs --exposed [--stage] [--url=<адрес>] — копии, дампы, логи, открытые по прямой ссылке (exposed.mjs)
  *   node .claude/skills/project-ops/scripts/recon.mjs --env-table          — окружения прод / stage / локально рядом
  * Пишет .claude/.state/reports/recon-<конфиг>.json (основа security-check.md и audit.md) и env-<конфиг>.json.
  * --deep — сверка всех файлов плагинов с wordpress.org (долго: качает файлы).
@@ -9,6 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkExposed, exposedReport, findCommand, parseFind, walkSite } from './exposed.mjs';
 import { ensureDeps, entryType, httpGet, loadConfig, remoteOf, repoRoot, withClient } from './remote.mjs';
 import {
 	checkCoreKeyFiles, coreChecksums, DEV_ROOT_HINT, DROP_INS, htaccessFindings, MALWARE_GREP, md5, pluginChecksums,
@@ -592,6 +594,51 @@ async function run( root ) {
 	say( `Отчёт: .claude/.state/reports/recon-${ envName }.json → security-check.md и audit.md (recon.md). Решение по 🟡 / 🔴 — за пользователем.` );
 }
 
+// Открытые файлы: список с сервера (find по SSH, иначе обход SFTP / FTP), проверка каждого по HTTP без пароля.
+async function runExposed( root ) {
+	process.env.SFTP_CONFIG = isStage ? 'sftp-stage.json' : 'sftp.json';
+	process.env.SSH_CONFIG = isStage ? 'ssh-stage.json' : 'ssh.json';
+	const urlArg = ( argv.find( ( a ) => a.startsWith( '--url=' ) ) || '' ).slice( 6 );
+	const baseUrl = urlArg || accessUrl( root, isStage ? 'Stage / dev URL' : 'Публичный URL' );
+	if ( ! baseUrl ) {
+		throw new Error( `Нет адреса сайта: ACCESS.md → «${ isStage ? 'Stage / dev URL' : 'Публичный URL' }» или --url=https://…` );
+	}
+	let list = { files: null, complete: false };
+	let how = 'типовые адреса';
+	let envName = isStage ? 'stage' : 'prod';
+	try {
+		const cfg = loadConfig( root );
+		envName = isStage ? 'stage' : cfg.protocol === 'local' ? 'local' : 'prod';
+		progress( 'список файлов на сервере' );
+		if ( cfg.protocol !== 'local' && /\/find\b/.test( ssh( root, 'command -v find' ).text ) ) {
+			const res = parseFind( ssh( root, findCommand() ).text );
+			if ( res.complete ) {
+				list = res;
+				how = 'SSH find';
+			}
+		}
+		if ( ! list.files ) {
+			await withClient( cfg, async ( api ) => {
+				list = await walkSite( api, cfg );
+			} );
+			how = cfg.protocol || 'sftp';
+			// Пустой корень — сбой листинга или неверный путь, а не «файлов нет».
+			if ( ! list.files.length ) {
+				list = { files: null, complete: false };
+			}
+		}
+	} catch ( e ) {
+		progress( `сервер недоступен: ${ String( e instanceof Error ? e.message : e ).replace( /password[=:]\S+/gi, 'password=***' ) }` );
+	}
+	progress( `HTTP без пароля: ${ baseUrl }` );
+	const result = await checkExposed( { baseUrl, ...list } );
+	const file = `exposed-${ envName }.json`;
+	writeFileSync( join( stateDir( root, 'reports' ), file ), JSON.stringify( { date: new Date().toISOString(), how, ...result }, null, '\t' ) + '\n' );
+	say( `# Открытые файлы: ${ result.base } · список — ${ how }` );
+	exposedReport( result ).forEach( ( l ) => say( l ) );
+	say( `Отчёт: .claude/.state/reports/${ file }. Что делать с найденным — skill qa → references/s-exposed.md. Удаляет и закрывает человек.` );
+}
+
 function envTable( root ) {
 	const dir = join( root, '.claude', '.state', 'reports' );
 	const envs = [ 'prod', 'stage', 'local' ].map( ( n ) => join( dir, `env-${ n }.json` ) ).filter( existsSync ).map( ( p ) => JSON.parse( readFileSync( p, 'utf8' ) ) );
@@ -615,6 +662,9 @@ try {
 	const root = repoRoot();
 	if ( argv.includes( '--env-table' ) ) {
 		envTable( root );
+	} else if ( argv.includes( '--exposed' ) ) {
+		await runExposed( root );
+		console.log( out.join( '\n' ) );
 	} else {
 		await run( root );
 		console.log( out.join( '\n' ) );
