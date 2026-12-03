@@ -71,6 +71,8 @@ paths:
 
 - `prefers-reduced-motion: reduce` — выключено всё: появление (контент сразу в конечном состоянии), параллакс, Lenis (не создавать). GSAP — внутри `gsap.matchMedia()`, CSS — `@media (prefers-reduced-motion: no-preference)`.
 - Без JS контент видим: начальные состояния (`opacity: 0`, сдвиги) — только под классом `{stem}-js` на `<html>`, который ставит скрипт.
+- **В редакторе анимаций нет, контент виден** (решение 070): в Gutenberg скрипт не подключён, класса `{stem}-js` нет. В превью билдера `wp_enqueue_scripts` срабатывает —
+  там `{stem}-motion.js` не подключать (Elementor — `\Elementor\Plugin::$instance->preview->is_preview_mode()`, Bricks — `bricks_is_builder()`), Lenis и появление не запускать.
 - Элемент LCP (заголовок или картинка hero) не прятать за `opacity: 0` до загрузки скрипта.
 - SplitText — `revert()` на брейкпоинтах через `matchMedia`; текст читается скринридером целиком (`markup-layout` → `aria-label`).
 - ScrollTrigger: `ScrollTrigger.refresh()` после `load` и `document.fonts.ready`; `pin` — только на десктопных ширинах; `scrub` — небольшое число.

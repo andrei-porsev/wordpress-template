@@ -33,6 +33,9 @@ add_filter(
 - Атрибуты: явный `type` и `default`; `source` только для статических блоков. Не хранить в атрибутах то, что берётся из БД при рендере.
 - Интерактивность фронта — Interactivity API через `viewScriptModule`, не свой jQuery-обвес. Skill: `wp-interactivity-api`.
 - Стили: `editorStyle` / `style` в `block.json`; SCSS — партиалы блока в его папке, правила BEM из `scss-bem`. Каркас секции — rule `markup-layout`.
+- **Вид в редакторе — как на сайте** (решение 070, `layout-check` → «Вид в редакторе»): `apiVersion: 3`; стили сайта — в `style` (грузится и там и там), `editorStyle` — только отличия редактора.
+  `edit` даёт ту же разметку и классы, что `render.php` / `save`: `useBlockProps`, `useInnerBlocksProps` на `__inner`, CSS-переменные обёртки — те же.
+  Вывод из БД — `ServerSideRender`, не серая заглушка; пустой блок — заглушка с подсказкой. Слайдер, вкладки, аккордеон — в `edit` развёрнуты.
 
 ## Размеры и отступы в блоках и настройках
 
